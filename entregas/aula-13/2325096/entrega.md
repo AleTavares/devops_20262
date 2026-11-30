@@ -1,9 +1,8 @@
-<!-- 30/11/2026 -->
 # Entrega — Aula 13 (TF)
 
 **Aluno:** Eloísa Brandão
 **RA:** 2325096
-**Data:** [preencher na data do PR]
+**Data:** 30/11/2026
 
 ## Fork do projeto
 
