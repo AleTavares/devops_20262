@@ -5,25 +5,34 @@
 **Disciplina:** DevOps
 
 ## Repositório do projeto
+
 - [Fork implement_Moodle](https://github.com/Pablao02/implement_Moodle)
 - [Código e módulos Terraform](https://github.com/Pablao02/implement_Moodle/tree/main/terraform)
 - [Documento de arquitetura](https://github.com/Pablao02/implement_Moodle/blob/main/docs/architecture-design.md)
 - [Docker](https://github.com/Pablao02/implement_Moodle/tree/main/docker)
-- [Workflow Terraform](https://github.com/Pablao02/implement_Moodle/tree/main/.github/workflows)
+- [Workflows GitHub Actions](https://github.com/Pablao02/implement_Moodle/tree/main/.github/workflows)
+- [Evidências em imagens](https://github.com/Pablao02/implement_Moodle/tree/main/docs/img)
 
 ## Implementações e validações
+
 - Ambiente Moodle executado localmente com Docker Compose.
+- Login administrativo no Moodle realizado com sucesso.
+- Curso de teste `Moodle Challenge - Teste` criado.
 - Módulos Terraform organizados em networking, compute e database.
 - Documentação de arquitetura criada em `docs/architecture-design.md`.
 - `terraform fmt` e `terraform validate` executados com sucesso.
-- Testes automatizados: 65 aprovados com `pytest -v`.
+- Terraform Plan executado com sucesso pelo GitHub Actions.
+- Testes automatizados: 53 aprovados com pytest.
+- Marcadores TODO removidos dos arquivos do projeto Terraform.
+- Capturas de evidências organizadas em `docs/img` e enviadas ao GitHub.
 
 ## Pendências e declarações
-- Terraform plan em ambiente AWS: não executado.
-- Execução do GitHub Actions: não comprovada nesta entrega.
-- Kiro: não utilizado; não há evidência de execução do Kiro Workflow.
-- Capturas de tela: devem ser consultadas no repositório caso estejam disponíveis.
+
+- Terraform apply: não executado nesta etapa.
+- Kiro: utilizado para auxiliar na criação de especificações, design e tarefas. A comprovação do Kiro Workflow por captura de tela permanece pendente.
 
 ## Ferramentas de apoio
-Foram utilizados Docker, Terraform, Python, pytest, Git e GitHub.  
+
+Foram utilizados Docker, Terraform, Python, pytest, Git, GitHub e Kiro.
+
 O projeto foi desenvolvido e revisado com auxílio de ferramenta de inteligência artificial.
