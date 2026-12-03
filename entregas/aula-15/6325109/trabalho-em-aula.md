@@ -29,6 +29,6 @@ Não há registro das avaliações dos colegas feitas em sala nesta entrega. Nã
 
 | Apresentador | Pipeline | Portfólio | Demo Clara | Nota (1-5) | Feedback |
 |--------------|----------|-----------|------------|------------|----------|
-| [PREENCHER: Nome 1] | | | | | |
-| [PREENCHER: Nome 2] | | | | | |
-| [PREENCHER: Nome 3] | | | | | |
+| — | — | — | — | — | — |
+| — | — | — | — | — | — |
+| — | — | — | — | — | — |
