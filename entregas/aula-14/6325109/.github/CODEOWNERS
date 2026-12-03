@@ -1,0 +1,14 @@
+# Infraestrutura
+/terraform/              @CarinaDalpino
+/.github/workflows/      @CarinaDalpino
+/docker-compose*.yml     @CarinaDalpino
+
+# Backend
+/app-technova/           @CarinaDalpino
+/technova-notifications/ @CarinaDalpino
+
+# Agente DevOps
+/bedrock-agent/          @CarinaDalpino
+
+# Docs
+*.md                     @CarinaDalpino

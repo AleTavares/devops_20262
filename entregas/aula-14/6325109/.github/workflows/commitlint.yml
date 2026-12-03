@@ -1,0 +1,26 @@
+name: Conventional Commits
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  commitlint:
+    name: Validar título do PR
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Instalar commitlint
+        run: npm install --no-save @commitlint/cli @commitlint/config-conventional
+      - name: Validar título do PR
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          echo "module.exports = { extends: ['@commitlint/config-conventional'] };" > commitlint.config.js
+          echo "$PR_TITLE" | npx commitlint

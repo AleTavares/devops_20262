@@ -1,0 +1,39 @@
+﻿# Chaos Experiments - TechNova (2026-12-03 20:26:59)
+
+## Setup
+   Container chaos-experiments-technova-api-1 Created 
+   Container chaos-experiments-technova-notifications-1 Created 
+   Container chaos-experiments-technova-api-1 Starting 
+   Container chaos-experiments-technova-notifications-1 Starting 
+   Container chaos-experiments-technova-notifications-1 Started 
+   Container chaos-experiments-technova-api-1 Started 
+  API /health: {"status":"ok","timestamp":"2026-12-03T23:27:06.763Z","version":"1.0.0"}
+  Notifications /health: {"status":"healthy","service":"technova-notifications","timestamp":"2026-12-03T23:27:06.791Z","uptime":0.879787109}
+
+## Experimento 1 - Container Kill + Recovery (hipotese: < 30 s)
+  Hora da falha: 20:27:07.008
+  Estado do container apos 30.1s: exited (exit code 137, restarting=false)
+  Recuperacao automatica pela restart policy: Nao
+  Hipotese validada (< 30 s, automatico)? Nao
+  Acao manual (docker compose up -d technova-notifications) as 20:27:37.630
+  Hora da recuperacao manual: 20:27:38.754
+  RTO manual (da acao ate 200): 1.1 s | RTO total desde a falha: 31.2 s
+
+## Experimento 2 - Degradacao Graceful (notifications parado)
+  Resposta: {"id":4,"product":"Teste Resilience","quantity":1,"status":"pending","notificationSent":false}
+  Status code retornado: 201
+  API respondeu durante a falha? Sim
+  Campo notificationSent: False
+  Pedido foi criado? Sim (id 4)
+
+## Experimento 3 - Full System Kill + Recovery (hipotese: < 60 s)
+  Hora do kill: 20:27:44.314
+  20:27:46.530 | API: 000 | Notifications: 000
+  20:27:48.664 | API: 200 | Notifications: 200
+  Hora recovery completo: 20:27:48.675
+  RTO total: 2.3 s
+  Primeiro servico a responder 200: technova-api (api=2.3s, notifications=2.3s)
+  Hipotese validada (< 60 s)? Sim
+
+## Teardown
+  docker compose down executado
