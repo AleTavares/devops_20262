@@ -1,14 +1,14 @@
 # Entrega — Prova do Segundo Bimestre (Parte Prática)
 
-**Aluno:** Carina Goncalves dos Santos Dalpino  
+**Aluno:** Carina Gonçalves dos Santos Dalpino  
 **RA:** 6325109  
-**Data de entrega:** 28/11/2026  
+**Data de entrega:** 02/12/2026  
 
 ## Fork do Desafio
 
 - URL do fork: https://github.com/CarinaDalpino/implement_Moodle
 - Branch principal com a solução: main
-- Commit final: https://github.com/CarinaDalpino/implement_Moodle/commit/62e8cb98bed74bb058687c8ae6800322297560c8
+- Commit final: https://github.com/CarinaDalpino/implement_Moodle/commit/6fe587c65f3f18fd25fabeb8a466cd522c86e06d
 
 ## Evidências
 
@@ -73,5 +73,5 @@ Kiro (specs e workflow `investigate`).
 - montei a estimativa na AWS Pricing Calculator;
 - rodei o `pytest` (64 testes) e fiz o merge da PR #1 depois dos 3 checks aprovados;
 - fiz o `terraform apply` na AWS, abri o Moodle pelo DNS público da EC2 e testei o `health-check.yml`;
-- escrevi o `README.md` com pré-requisitos, Docker, Terraform e a URL pública do Moodle;
+- escrevi o `README.md` com pré-requisitos, Docker, Terraform e a URL pública do Moodle.
 
