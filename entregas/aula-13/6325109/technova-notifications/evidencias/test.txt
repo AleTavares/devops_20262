@@ -1,0 +1,47 @@
+# npm test
+
+> technova-notifications@1.0.0 test
+> jest --coverage
+
+PASS tests/notifications.test.js
+  ● Console
+
+    console.log
+      [NOTIFICATION] Enviada: order_created para teste@email.com (pedido: order-001)
+
+      at log (src/routes/notifications.js:20:11)
+
+    console.log
+      [NOTIFICATION] Enviada: order_created para teste@email.com (pedido: order-002)
+
+      at log (src/routes/notifications.js:20:11)
+
+    console.log
+      [NOTIFICATION] Enviada: order_created para a@b.com (pedido: order-A)
+
+      at log (src/routes/notifications.js:20:11)
+
+    console.log
+      [NOTIFICATION] Enviada: order_created para a@b.com (pedido: order-B)
+
+      at log (src/routes/notifications.js:20:11)
+
+PASS tests/service.test.js
+-------------------------|---------|----------|---------|---------|-------------------
+File                     | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------------|---------|----------|---------|---------|-------------------
+All files                |   95.12 |       90 |      90 |      95 |                   
+ src                     |   85.71 |       75 |      50 |   85.71 |                   
+  server.js              |   85.71 |       75 |      50 |   85.71 | 26-27             
+ src/routes              |     100 |      100 |     100 |     100 |                   
+  notifications.js       |     100 |      100 |     100 |     100 |                   
+ src/services            |     100 |      100 |     100 |     100 |                   
+  notificationService.js |     100 |      100 |     100 |     100 |                   
+-------------------------|---------|----------|---------|---------|-------------------
+
+Test Suites: 2 passed, 2 total
+Tests:       9 passed, 9 total
+Snapshots:   0 total
+Time:        0.623 s, estimated 1 s
+Ran all test suites.
+exit=0

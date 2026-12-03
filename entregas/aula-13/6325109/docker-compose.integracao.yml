@@ -1,0 +1,25 @@
+services:
+  technova-api:
+    build: ./technova-api
+    ports:
+      - "3000:3000"
+    environment:
+      - NOTIFICATIONS_URL=http://technova-notifications:3001
+    depends_on:
+      technova-notifications:
+        condition: service_healthy
+
+  technova-notifications:
+    build:
+      context: ./technova-notifications
+      target: production
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "http://localhost:3001/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 3

@@ -1,0 +1,117 @@
+name: CD — technova-notifications
+
+on:
+  workflow_run:
+    workflows: ["CI — technova-notifications"]
+    types: [completed]
+    branches: [main]
+
+env:
+  IMAGE_NAME: technova-notifications
+  AWS_REGION: us-east-1
+  SERVICE_PORT: 3001
+
+jobs:
+  deploy-staging:
+    name: Deploy to Staging
+    runs-on: ubuntu-latest
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar credenciais AWS (Learner Lab)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Login no Amazon ECR
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.6.0
+
+      - name: Terraform Init
+        working-directory: ./technova-notifications/terraform/notifications
+        run: terraform init
+
+      - name: Terraform Apply
+        working-directory: ./technova-notifications/terraform/notifications
+        run: |
+          terraform apply -auto-approve \
+            -var="environment=staging" \
+            -var="docker_image=${{ steps.ecr.outputs.registry }}/${{ env.IMAGE_NAME }}:latest" \
+            -var="ami_id=${{ secrets.AMI_ID }}" \
+            -var="key_name=${{ secrets.KEY_NAME }}"
+
+      - name: Obter IP do serviço
+        id: get-ip
+        working-directory: ./technova-notifications/terraform/notifications
+        run: |
+          echo "service_ip=$(terraform output -raw instance_public_ip)" >> $GITHUB_OUTPUT
+
+      - name: Aguardar serviço iniciar
+        run: sleep 30
+
+      - name: Health Check
+        run: |
+          MAX_RETRIES=10
+          RETRY_INTERVAL=10
+          for i in $(seq 1 $MAX_RETRIES); do
+            echo "Tentativa $i de $MAX_RETRIES..."
+            HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" \
+              http://${{ steps.get-ip.outputs.service_ip }}:${{ env.SERVICE_PORT }}/health || echo "000")
+            if [ "$HTTP_CODE" = "200" ]; then
+              echo "Health check OK!"
+              exit 0
+            fi
+            echo "HTTP $HTTP_CODE — aguardando..."
+            sleep $RETRY_INTERVAL
+          done
+          echo "Health check falhou após $MAX_RETRIES tentativas"
+          exit 1
+
+  deploy-production:
+    name: Deploy to Production
+    runs-on: ubuntu-latest
+    needs: deploy-staging
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar credenciais AWS (Learner Lab)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Login no Amazon ECR
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Deploy para Production
+        working-directory: ./technova-notifications/terraform/notifications
+        run: |
+          terraform init
+          terraform apply -auto-approve \
+            -var="environment=production" \
+            -var="docker_image=${{ steps.ecr.outputs.registry }}/${{ env.IMAGE_NAME }}:latest" \
+            -var="ami_id=${{ secrets.AMI_ID }}" \
+            -var="key_name=${{ secrets.KEY_NAME }}"
+
+      - name: Health Check Produção
+        run: |
+          IP=$(cd technova-notifications/terraform/notifications && terraform output -raw instance_public_ip)
+          curl --fail --retry 5 --retry-delay 10 \
+            http://$IP:${{ env.SERVICE_PORT }}/health

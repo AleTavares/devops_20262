@@ -1,0 +1,6 @@
+# npm run lint
+
+> technova-notifications@1.0.0 lint
+> eslint src/ tests/
+
+exit=0
