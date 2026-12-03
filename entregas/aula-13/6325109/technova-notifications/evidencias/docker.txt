@@ -1,0 +1,76 @@
+﻿$ docker build --target test -t technova-notifications:test .
+#10 6.410  src/services            |     100 |      100 |     100 |     100 |  
+                 
+#10 6.410   notificationService.js |     100 |      100 |     100 |     100 |  
+                 
+#10 6.410 -------------------------|---------|----------|---------|---------|--
+-----------------
+#10 6.438 
+#10 6.439 Test Suites: 2 passed, 2 total
+#10 6.439 Tests:       9 passed, 9 total
+#10 6.439 Snapshots:   0 total
+#10 6.439 Time:        1.866 s
+#10 6.439 Ran all test suites.
+#10 DONE 6.5s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 3.6s done
+#11 exporting manifest 
+sha256:98695f988b61a75e25b71aa2e83794acdd07837c09077abe93ad7fbb2ac782f4 0.0s 
+done
+#11 exporting config 
+sha256:902424e07f0cc5a215c8ef30a62360b4caa8ea1ce44bd53926459179355f1a5e 0.0s 
+done
+#11 exporting attestation manifest 
+sha256:ceb7362db4312865137262eb14d8d254bc5a23d5d31dea346f5216944fb05233 0.0s 
+done
+#11 exporting manifest list 
+sha256:c31b3cf16c9108821cadec3605fd600c04a7c06ec02287541b66edb97abe200b
+#11 exporting manifest list 
+sha256:c31b3cf16c9108821cadec3605fd600c04a7c06ec02287541b66edb97abe200b 0.0s 
+done
+#11 naming to docker.io/library/technova-notifications:test done
+#11 unpacking to docker.io/library/technova-notifications:test
+#11 unpacking to docker.io/library/technova-notifications:test 2.5s done
+#11 DONE 6.3s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linu
+x/us7cpy5um9odei1rtvq828x16
+
+exit=0
+$ docker build --target production -t technova-notifications:local .
+#13 exporting manifest list sha256:a2af39daa4ff44
+7d63f0688fdf8fe0eebbdd1d8efee661900a9763166d0bd4c
+1
+#13 exporting manifest list sha256:a2af39daa4ff44
+7d63f0688fdf8fe0eebbdd1d8efee661900a9763166d0bd4c
+1 0.0s done
+#13 naming to 
+docker.io/library/technova-notifications:local 
+done
+#13 unpacking to 
+docker.io/library/technova-notifications:local
+#13 unpacking to 
+docker.io/library/technova-notifications:local 
+0.2s done
+#13 DONE 0.8s
+
+View build details: docker-desktop://dashboard/bu
+ild/desktop-linux/desktop-linux/iaw7e972p27y97pxb
+7jdntnw1
+
+exit=0
+$ docker run -d -p 3001:3001 --name notif-test technova-notifications:local
+c182a174807dc70c57da71204745af2dfcfe624bd0813245cbc7f6992b52991c
+
+$ curl http://localhost:3001/health
+{"status":"healthy","service":"technova-notifications","timestamp":"2026-12-03T23:19:38.257Z","uptime":6.162143514}
+
+$ docker exec notif-test whoami
+appuser
+
+$ docker inspect --format "{{.State.Health.Status}}" notif-test   (apos 40s)
+healthy
+
+$ docker stop notif-test; docker rm notif-test
