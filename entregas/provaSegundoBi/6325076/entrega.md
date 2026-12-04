@@ -1,7 +1,7 @@
 ﻿# Entrega — Prova do Segundo Bimestre
 
-**Aluno:** Pablo Augusto  
-**RA:** 6325076  
+**Aluno:** Pablo Augusto Ramos Sobral
+**RA:** 6325076
 **Disciplina:** DevOps
 
 ## Repositório do projeto
@@ -29,7 +29,7 @@
 ## Pendências e declarações
 
 - Terraform apply: não executado nesta etapa.
-- Kiro: utilizado para auxiliar na criação de especificações, design e tarefas. A comprovação do Kiro Workflow por captura de tela permanece pendente.
+- Kiro: utilizado para auxiliar na criação de especificações, design e tarefas. A comprovação do Kiro Workflow foi habilitado, mas a execução foi bloqueada pelo limite mensal de uso do Kiro.
 
 ## Ferramentas de apoio
 
