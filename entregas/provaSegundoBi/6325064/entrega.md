@@ -7,8 +7,8 @@
 ## Fork do Desafio
 
 - URL do fork: https://github.com/HenriSD/implement_Moodle
-- Branch principal com a solução: `feature/terraform-aws`
-- Commit final: https://github.com/HenriSD/implement_Moodle/commit/fe9f780
+- Branch principal com a solução: `main`
+- Commit final: https://github.com/HenriSD/implement_Moodle/commit/10f59465b9f2ab34b866382f400a5f7a01d722bc
 
 ## Evidências
 
@@ -41,7 +41,7 @@
 
 - [x] Spec do Kiro em `.kiro/specs/`: [.kiro/specs/networking/](https://github.com/HenriSD/implement_Moodle/tree/main/.kiro/specs/networking)
 - [x] Screenshot do Kiro Workflow: [docs/img/kiro-workflow.png](https://github.com/HenriSD/implement_Moodle/blob/main/docs/img/kiro-workflow.png)
-- [x] Descrição: O Kiro foi utilizado para criar a Spec do módulo `networking` via fluxo `/spec`, gerando os arquivos `requirements.md`, `design.md` e `tasks.md` com 8 requisitos, 4 correctness properties de segurança e o plano de implementação completo. Em seguida, as tasks foram executadas pelo Kiro, que criou os três arquivos do módulo (`main.tf`, `variables.tf`, `outputs.tf`) com todos os recursos de rede definidos no design. O uso do Kiro acelerou a implementação do módulo mais complexo e garantiu que os invariantes de segurança (SG do RDS nunca com `cidr_blocks` aberto) ficassem documentados e verificáveis.
+- [x] Descrição: O Kiro foi utilizado para criar a Spec do módulo `networking` via fluxo de spec, gerando os arquivos `requirements.md`, `design.md` e `tasks.md` com 8 requisitos, 4 correctness properties de segurança e o plano de implementação completo. Em seguida, as tasks foram executadas pelo Kiro, que criou os três arquivos do módulo (`main.tf`, `variables.tf`, `outputs.tf`) com todos os recursos de rede definidos no design. O uso do Kiro acelerou a implementação do módulo mais complexo e garantiu que os invariantes de segurança (SG do RDS nunca com `cidr_blocks` aberto) ficassem documentados e verificáveis.
 
 ### Entregável 6 — Organização
 
