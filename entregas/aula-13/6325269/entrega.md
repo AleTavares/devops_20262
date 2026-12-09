@@ -11,7 +11,7 @@
 
 ## O que foi feito nesta aula
 
-Nesta etapa, completei a infraestrutura com os módulos `database` e `compute`. O `database` cria um RDS PostgreSQL
+Nesta etapa, completei a infraestrutura com os módulos `database` e `compute`. O código desta etapa entrou no fork em 02/12. O `database` cria um RDS PostgreSQL
 15 em subnets privadas, sem acesso público, com disco cifrado e um parameter group que obriga SSL (`rds.force_ssl = 1`).
 O `compute` cria a EC2 `t3.micro` com Amazon Linux 2023, o `LabInstanceProfile` e IMDSv2 obrigatório, e o
 `user_data.sh` automatiza o deploy no boot: cria swap, instala o Docker e o Compose (conferindo o SHA-256 do binário),
