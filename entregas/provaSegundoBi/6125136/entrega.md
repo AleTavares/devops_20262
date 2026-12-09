@@ -10,7 +10,7 @@
 
 - **URL do fork:** https://github.com/hectorbackfront/implement_Moodle
 - **Branch principal com a solução:** main
-- **Commit final:** https://github.com/hectorbackfront/implement_Moodle/commit/086d0f8
+- **Commit final:** https://github.com/hectorbackfront/implement_Moodle/commit/d750755
 
 ---
 
@@ -41,7 +41,7 @@
 
 - [x] `terraform-plan.yml`: https://github.com/hectorbackfront/implement_Moodle/blob/main/.github/workflows/terraform-plan.yml
 - [x] Screenshot execução no GitHub Actions: https://github.com/hectorbackfront/implement_Moodle/blob/main/docs/img/github-actions-terraform-plan.png
-- [x] Link direto para o run: https://github.com/hectorbackfront/implement_Moodle/actions/runs/47535332870
+- [x] Link direto para o run: https://github.com/hectorbackfront/implement_Moodle/actions/runs/47535532870
 
 ### Entregável 5 — Kiro e Kiro Workflows
 
@@ -69,3 +69,4 @@
 ## Ferramentas de IA utilizadas
 
 - **Kiro** — utilizado para criar a Kiro Spec do módulo `compute` (`.kiro/specs/compute/`) e para executar o Kiro Workflow que implementou os módulos Terraform `compute` e `database`, atualizou os arquivos raiz e implementou o workflow de CI/CD. O agente gerou o código seguindo as restrições do Learner Lab documentadas na spec. Ajustes manuais foram necessários para: troca da imagem Docker (bitnami → oksigenia), expansão do disco EBS, configuração do SSL no RDS e correção da senha do banco (caractere `@` não aceito pelo RDS).
+- **Claude (Claude Code)** — gerou a primeira versão do `docs/architecture-design.md` e do módulo `networking` (commit c3b7897, feito na TF da Aula 11), adicionou os arquivos da Spec gerados pelo Kiro (commit 6820c7e), revisou a entrega e fez a alteração no README e no `terraform-plan.yml` para comentar o plan na PR (commit d750755).
