@@ -10,7 +10,7 @@
 
 - **URL do fork:** https://github.com/hectorbackfront/implement_Moodle
 - **Branch principal com a solução:** main
-- **Commit final:** https://github.com/hectorbackfront/implement_Moodle/commit/d750755
+- **Commit final:** https://github.com/hectorbackfront/implement_Moodle/commit/7e5ee27
 
 ---
 
@@ -28,6 +28,7 @@
 - [x] Módulo `networking`: https://github.com/hectorbackfront/implement_Moodle/tree/main/terraform/modules/networking
 - [x] Módulo `compute` (com `user_data.sh`): https://github.com/hectorbackfront/implement_Moodle/tree/main/terraform/modules/compute
 - [x] Módulo `database` (RDS privado): https://github.com/hectorbackfront/implement_Moodle/tree/main/terraform/modules/database
+- [x] Screenshot `terraform validate`: https://github.com/hectorbackfront/implement_Moodle/blob/main/docs/img/terraform-validate.png
 - [x] Screenshot `terraform plan` sem erros: https://github.com/hectorbackfront/implement_Moodle/blob/main/docs/img/terraform-plan.png
 - [x] Screenshot `terraform apply` concluído: https://github.com/hectorbackfront/implement_Moodle/blob/main/docs/img/terraform-apply.png
 - [x] Screenshot Moodle na AWS: https://github.com/hectorbackfront/implement_Moodle/blob/main/docs/img/moodle-aws-dashboard.png
