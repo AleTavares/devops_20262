@@ -43,6 +43,7 @@
 - [x] `terraform-plan.yml`: https://github.com/hectorbackfront/implement_Moodle/blob/main/.github/workflows/terraform-plan.yml
 - [x] Screenshot execução no GitHub Actions: https://github.com/hectorbackfront/implement_Moodle/blob/main/docs/img/github-actions-terraform-plan.png
 - [x] Link direto para o run: https://github.com/hectorbackfront/implement_Moodle/actions/runs/47535532870
+- [x] Comentário do `terraform plan` publicado na PR (teste no fork): https://github.com/hectorbackfront/implement_Moodle/pull/2#issuecomment-7567454821
 
 ### Entregável 5 — Kiro e Kiro Workflows
 
