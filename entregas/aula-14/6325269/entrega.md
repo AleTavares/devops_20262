@@ -11,7 +11,7 @@
 
 ## O que foi feito nesta aula
 
-Nesta etapa, fechei a parte de CI/CD e de organização. Implementei o `terraform-plan.yml`, que roda `fmt`, `validate`
+Nesta etapa, fechei a parte de CI/CD e de organização. O código desta etapa entrou no fork em 02/12. Implementei o `terraform-plan.yml`, que roda `fmt`, `validate`
 e `plan` a cada Pull Request e publica o plano como comentário, usando os 3 secrets do Learner Lab (com o
 `AWS_SESSION_TOKEN`), permissões mínimas e as actions fixadas por SHA. Rodei o Kiro Workflow `investigate` para
 diagnosticar o instalador do Moodle local e usei o agente de Bug Fix do Kiro para corrigir os volumes trocados do compose.
