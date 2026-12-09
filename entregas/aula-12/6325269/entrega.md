@@ -11,7 +11,7 @@
 
 ## O que foi feito nesta aula
 
-Nesta etapa, comecei pelo planejamento em vez de sair codando. Li o enunciado da prova, o `CHALLENGE.md` e o template e
+Nesta etapa, comecei pelo planejamento em vez de sair codando. O código desta etapa entrou no fork em 02/12. Li o enunciado da prova, o `CHALLENGE.md` e o template e
 montei uma tabela com as divergências entre eles (tipo da EC2, perfil IAM, número de subnets, gatilho do plan, outputs e
 secrets), decidindo seguir sempre a prova. Depois escrevi o `docs/architecture-design.md`, com o diagrama da solução na
 AWS, porque ele é o contrato do projeto e o entregável eliminatório. A partir desse documento, gerei no Kiro a Spec do
