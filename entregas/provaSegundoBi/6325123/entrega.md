@@ -9,7 +9,7 @@
 - Repositório: https://github.com/crocodiles128/implement_Moodle
 - Branch da solução: [feat/complete-moodle-aws-challenge](https://github.com/crocodiles128/implement_Moodle/tree/feat/complete-moodle-aws-challenge)
 - Pull request do projeto: [AleTavares/implement_Moodle#10](https://github.com/AleTavares/implement_Moodle/pull/10)
-- Commit da solução: [4b310578](https://github.com/crocodiles128/implement_Moodle/commit/4b3105785612b9dd37e49881d6970ea8b8565a4f)
+- Commit final da solução: [80fe362](https://github.com/crocodiles128/implement_Moodle/commit/80fe3624324a8ef1eab0b849898ad9f1f2d390f3)
 - Commit das capturas: [f1fe1a9](https://github.com/crocodiles128/implement_Moodle/commit/f1fe1a9)
 
 ## Evidências
@@ -52,8 +52,26 @@
 
 ## Observações
 
-As capturas disponíveis foram publicadas no fork. `terraform plan`, uma execução bem-sucedida do workflow na PR e as evidências do Kiro não estão disponíveis; esses itens permanecem pendentes.
+As capturas disponíveis foram publicadas no fork. Nesta nova validação, `docker compose config` passou e o PostgreSQL ficou saudável; o Moodle continuou instalando plugins por cinco minutos e não respondeu HTTP 200. A captura existente corresponde a uma execução anterior.
+
+`terraform fmt`, `terraform init -backend=false` e `terraform validate` passaram localmente, assim como os 47 testes. `terraform plan`, execução bem-sucedida do workflow na PR, publicação/deploy ECR e evidências do Kiro/Bedrock não foram comprovados; esses itens permanecem pendentes. Não havia credenciais AWS Learner Lab ativas no ambiente.
+
+## Relatório Final do Projeto
+
+- Parti do template do Moodle Docker AWS Challenge e mantive a aplicação local em Docker Compose com PostgreSQL 15.
+- Organizei a infraestrutura em módulos Terraform para networking, compute e database.
+- A VPC separa EC2 pública e RDS privado; o acesso ao RDS é restrito ao security group da EC2.
+- O `user_data.sh` instala Docker/Compose e configura o Moodle para iniciar no boot.
+- O RDS foi fixado em PostgreSQL 15.17, com acesso privado e criptografia em repouso.
+- Ajustei a região para `us-east-1`, conforme o AWS Academy Learner Lab.
+- Completei o documento de arquitetura com componentes, decisões, segurança, escalabilidade e custos estimados.
+- Corrigi o workflow Terraform para pular a validação sem configuração e alinhei o limiar do hadolint.
+- `terraform fmt`, `terraform validate` e os 47 testes passaram localmente.
+- A principal dificuldade desta verificação foi a longa instalação inicial do Moodle, que não terminou de responder dentro de cinco minutos.
+- Sem credenciais temporárias, não pude executar `terraform plan/apply`, publicar no ECR nem validar a infraestrutura no Lab.
+- Kiro/Bedrock e o workflow de IA não foram implementados; não alego integração de IA no projeto.
+- O próximo passo é repetir os testes de inicialização e concluir a validação com uma sessão AWS ativa, registrando evidências reais.
 
 ## Ferramentas de IA utilizadas
 
-GitHub Copilot CLI foi utilizado como apoio na preparação desta entrega. Kiro não foi utilizado.
+GitHub Copilot CLI foi utilizado como apoio na implementação e preparação desta entrega. Kiro não foi utilizado.
