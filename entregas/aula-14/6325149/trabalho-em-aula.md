@@ -6,36 +6,39 @@
 
 ## Parte 1 — Chaos + Governance
 
-Como o ambiente de dois serviços (`technova-api` + `technova-notifications`) não foi montado (ver Aula 13), **nenhum experimento foi executado e nenhum RTO foi medido**. Registro abaixo o plano, que é o que eu conseguiria defender hoje:
+Executei os 3 experimentos no ambiente local (Docker Compose com `technova-api` + `technova-notifications`, ambos com `restart: unless-stopped`). Relatório completo: [game-day-report.md](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/chaos-experiments/game-day-report.md) · saída bruta: [resultado-bruto.txt](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/chaos-experiments/resultado-bruto.txt) · script: [run-chaos.sh](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/chaos-experiments/run-chaos.sh)
 
-| Experimento | Hipótese | Meta | Como medir | Situação |
-|-------------|----------|------|-----------|----------|
-| 1 — Container Kill | O container volta sozinho pela restart policy | RTO < 30 s | Matar o container e cronometrar até o `/health` voltar a 200 | Não executado |
-| 2 — Degradação graceful | Com notifications fora, a API continua criando pedidos | API não falha | Parar notifications, criar pedido, conferir status 201 e `notificationSent: false` | Não executado |
-| 3 — Full System Kill | O sistema completo se recupera | RTO < 60 s | Derrubar tudo, subir e cronometrar até os dois `/health` responderem | Não executado |
+| Experimento | Hipótese | Resultado medido | RTO medido |
+|-------------|----------|------------------|------------|
+| 1 — Container Kill | Volta sozinho em < 30 s | ❌ **Refutada.** O container ficou `exited (137)` e não voltou sozinho (nem em 4 minutos). | Sem recuperação automática; com `docker start` manual: **0,6 s** |
+| 2 — Degradação graceful | API continua criando pedidos com notifications fora | ✅ **Confirmada.** `POST /api/orders` → **HTTP 201**, pedido criado, `notificationSent: false` | N/A |
+| 3 — Full System Kill | Sistema volta em < 60 s | ❌ **Refutada.** Nenhum serviço voltou sozinho. | Com intervenção manual: **4,1 s** (notifications 1,8 s, depois a API) |
 
-**Conceitos (da aula):** o RTO *medido* (resultado do experimento) é comparado com o RTO *meta* (o objetivo); o experimento segue o método científico (hipótese, experimento controlado, medição, conclusão) e começa com *blast radius* pequeno.
+**Interpretação:** nesta versão do Docker, `docker kill` conta como parada manual e a restart policy não age; ela só cobre *crash* do processo. Logo, o RTO *meta* (30 s e 60 s) **não** foi atingido sem alguém agir, e o RTO *medido* (0,6 s e 4,1 s) só vale com intervenção. A melhoria é um orquestrador (ECS/Kubernetes) que recrie o container quando o healthcheck falha.
 
-**Governance:** não configurei branch protection, `CODEOWNERS`, template de PR nem `CONTRIBUTING.md` para o portfólio nesta entrega. Na prática do Moodle apliquei a parte de convenções: commits semânticos e um workflow de PR (`terraform-plan.yml`) que roda em todo Pull Request.
+**Governance** (arquivos em [governance/](https://github.com/gabrielreis354/devops_20262/tree/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/governance)): [CODEOWNERS](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/governance/CODEOWNERS), [PULL_REQUEST_TEMPLATE.md](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/governance/PULL_REQUEST_TEMPLATE.md), [CONTRIBUTING.md](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/governance/CONTRIBUTING.md) e o workflow [conventional-commits.yml](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/.github/workflows/conventional-commits.yml). **Branch protection não foi configurada** no GitHub (não tenho screenshot); as regras a configurar estão descritas no CONTRIBUTING.
 
-## Parte 2 — Agente Bedrock (design)
+## Parte 2 — Agente Bedrock (código local)
 
-Design que adotaria, seguindo o roteiro da aula (**não implementado**):
+Em [bedrock-agent/](https://github.com/gabrielreis354/devops_20262/tree/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/bedrock-agent): [agent-instruction.md](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/bedrock-agent/agent-instruction.md), [DESIGN.md](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/bedrock-agent/DESIGN.md), [schema OpenAPI](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/bedrock-agent/schemas/api-schema.yaml), as 3 Lambdas ([analyze_pr](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/bedrock-agent/lambdas/analyze_pr/handler.py), [detect_drift](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/bedrock-agent/lambdas/detect_drift/handler.py), [generate_runbook](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/bedrock-agent/lambdas/generate_runbook/handler.py)), a knowledge base em Markdown e o workflow [devops-agent-review.yml](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/.github/workflows/devops-agent-review.yml) (com fallback por regras locais se o Bedrock estiver indisponível).
 
-- **Agente:** "DevOps Guardian", com três action groups: analisar PR (segurança, padrões Docker/Terraform e conventional commits), detectar drift e gerar runbook. Cada um é uma Lambda separada (responsabilidade única), descrita por um schema OpenAPI.
-- **Knowledge base:** runbooks, padrões de arquitetura e histórico de incidentes (RAG).
-- **Permissões no Learner Lab:** `LabRole`, sem criar IAM.
-- **Fallback:** análise por regras locais se o Bedrock estiver indisponível, para não bloquear o pipeline. Isso é relevante porque, em testes anteriores no Learner Lab, a listagem e a invocação de modelos do Bedrock retornaram *AccessDenied* nas regiões testadas.
+**Teste local** (`python test_local.py`, executado): analisa um diff ruim (5 findings: senha hardcoded, Dockerfile sem `USER`, sem `HEALTHCHECK`, tag `latest`, título fora de conventional commits → risco **high**, `request_changes`), um diff bom (0 findings, `approve`), o drift simulado e a geração do runbook de 4 passos. Saída final: **"Testes locais OK"**.
 
 ## O que consegui concluir
 
-- [ ] 3 experimentos de chaos com RTO medido
-- [ ] Game Day report
-- [ ] Branch protection, CODEOWNERS, PR template e CONTRIBUTING
-- [x] Design do agente (descrito acima; sem Lambdas nem teste local)
-- [ ] Lambdas, `test_local.py` e workflow de PR review
-- [ ] Knowledge base
+- [x] 3 experimentos de chaos executados, com RTO medido
+- [x] Game Day report completo
+- [ ] Branch protection configurada (screenshot) — **não feito**
+- [x] CODEOWNERS, PR template, CONTRIBUTING.md criados
+- [x] Conventional commits workflow (escrito; não executado no Actions)
+- [x] Agent instruction prompt, design document e schema OpenAPI
+- [x] Lambdas analyze_pr, detect_drift e generate_runbook implementadas
+- [x] Teste local passando
+- [x] GitHub Actions workflow para PR review (escrito; não executado)
+- [x] Knowledge base: documentos criados
 
 ## Observações
 
-Parte 2 ficou apenas no nível de design. Evidência da prática relacionada (Moodle): o `apply` e o `destroy` reais na AWS, com a infraestrutura removida em seguida: [evidencia-apply.txt](https://github.com/gabrielreis354/implement_Moodle/blob/b8a313600f89475697eabb4ad08a8b07bb4eadbe/screenshots/evidencia-apply.txt). **Próximo passo:** montar os dois serviços localmente, executar os três experimentos medindo o RTO e escrever o Game Day report com os números reais.
+- **O agente não foi implantado no Bedrock.** Em testes anteriores no Learner Lab, listar e invocar modelos retornou *AccessDenied*, e OpenSearch Serverless (vector store) tem custo fora do free tier. Por isso o escopo é design, Lambdas e teste local.
+- `detect_drift` devolve um drift **simulado**; em produção executaria `terraform plan -detailed-exitcode`.
+- Nenhuma credencial foi gravada nos arquivos; o repositório não tem segredos.
