@@ -4,38 +4,39 @@
 **RA:** 6325149
 **Data:** 10/12/2026
 
-## Contrato proposto para `technova-notifications`
-
-| Método | Rota | Responsabilidade |
-|--------|------|------------------|
-| POST | `/notifications/send` | Validar `orderId`, `customerEmail`, `type` e `message`; registrar a notificação e responder `201` (ou `400` se faltar campo). |
-| GET | `/notifications` | Listar as notificações registradas. |
-| GET | `/notifications/:orderId` | Consultar as notificações de um pedido. |
-| GET | `/health` | Informar a saúde do serviço (usado pelo health check do container e do CD). |
-
-**Resiliência:** a `technova-api` chama o serviço por HTTP dentro de `try/catch` e com timeout. Se as notificações estiverem fora do ar, o pedido continua sendo criado e a resposta traz `notificationSent: false`, em vez de erro 500. O teste E2E cria um pedido e confirma a notificação com o mesmo `orderId`.
-
 ## O que consegui concluir
 
-- [ ] Microserviço technova-notifications rodando com testes
-- [ ] Container buildando e respondendo health check
-- [ ] Pipeline CI publicando no Amazon ECR
-- [ ] Terraform validado (EC2 + SG + LabInstanceProfile) — **feito para o Moodle, não para o microserviço** (ver abaixo)
-- [ ] Pipeline CD + health check
-- [ ] Integração technova-api → notifications
-- [ ] Teste E2E do fluxo completo
+- [x] Microserviço technova-notifications rodando com testes
+- [x] Container buildando e respondendo health check
+- [ ] Pipeline CI publicando no Amazon ECR — **workflow escrito, mas não executado no GitHub Actions**; o push no ECR foi feito manualmente pela AWS CLI (ver Observações)
+- [x] Terraform validado (EC2 + SG + LabInstanceProfile) — validado, aplicado e destruído
+- [ ] Pipeline CD + health check — **workflow escrito, não executado**; o health check foi feito manualmente após o `apply`
+- [x] Integração technova-api → notifications
+- [x] Teste E2E do fluxo completo
 
 ## Evidências
 
-Nenhum item do microserviço `technova-notifications` foi implementado ou executado. O que existe é a prática equivalente no desafio do Moodle, que usa as mesmas técnicas, em outro serviço:
+Código no fork da disciplina, branch `portfolio/technova` (commit `b07446d`): [raiz do commit](https://github.com/gabrielreis354/devops_20262/tree/b07446dd9aaf07a20c53eb00b9b57b4f607676d5)
 
-- **CI com credenciais do Learner Lab** (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` e `AWS_SESSION_TOKEN`, com `aws-actions/configure-aws-credentials@v4`): [terraform-plan.yml](https://github.com/gabrielreis354/implement_Moodle/blob/b8a313600f89475697eabb4ad08a8b07bb4eadbe/.github/workflows/terraform-plan.yml)
-- **Terraform com EC2, Security Groups e `LabInstanceProfile`**, validado e aplicado na AWS (14 recursos, depois `terraform destroy`): [terraform/modules/compute](https://github.com/gabrielreis354/implement_Moodle/blob/b8a313600f89475697eabb4ad08a8b07bb4eadbe/terraform/modules/compute)
-- **Health check HTTP 200 após o deploy** na EC2: [moodle_terminal_aws.png](https://github.com/gabrielreis354/implement_Moodle/blob/b8a313600f89475697eabb4ad08a8b07bb4eadbe/screenshots/moodle_terminal_aws.png)
-- **Testes automatizados:** `pytest -v` com 66 passando: [pytest_66_passed.png](https://github.com/gabrielreis354/implement_Moodle/blob/b8a313600f89475697eabb4ad08a8b07bb4eadbe/screenshots/pytest_66_passed.png)
+| Item | Resultado real | Onde |
+|------|----------------|------|
+| Microserviço | `npm run lint` sem erros; `npm test`: **9 testes passando**, cobertura 95% (limite 80%) | [technova-notifications/](https://github.com/gabrielreis354/devops_20262/tree/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/technova-notifications) |
+| Container | Dockerfile multi-stage (deps, teste, produção), usuário **não-root** (`appuser`), `HEALTHCHECK`; imagem de 187 MB | [Dockerfile](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/technova-notifications/Dockerfile) |
+| Integração | `technova-api` (real, rota `POST /api/orders`) chama `/notifications/send` com timeout de 2 s e `try/catch`; **11 testes** da API passando | [server.js](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/technova-api/server.js) |
+| E2E | `scripts/run-e2e.sh` sobe os dois containers com Compose e roda o Jest E2E: **3 testes passando** | [run-e2e.sh](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/scripts/run-e2e.sh) · [teste](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/technova-notifications/tests/e2e/order-notification.e2e.test.js) |
+| Terraform | `fmt -check` e `validate` OK; `apply` real: **2 recursos** (EC2 `t3.micro` + Security Group) com `LabInstanceProfile`; depois `destroy` | [terraform/notifications](https://github.com/gabrielreis354/devops_20262/tree/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/terraform/notifications) |
+| ECR + deploy | Imagem publicada no Amazon ECR com as tags `sha-f6e4abd` e `latest`; a EC2 puxou a imagem pelo `LabInstanceProfile`; `GET /health` retornou **HTTP 200** e `POST /notifications/send` retornou **201** | [evidencia-aws.txt](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/terraform/notifications/evidencia-aws.txt) |
+| CI e CD | Workflows de lint → test → build → push no ECR e de deploy com health check | [notifications-ci.yml](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/.github/workflows/notifications-ci.yml) · [notifications-cd.yml](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/.github/workflows/notifications-cd.yml) |
+
+Não tenho screenshots; a evidência é o código, os resultados dos comandos e o arquivo de evidência da AWS.
 
 ## Observações
 
-- **Não concluído:** o serviço de notificações, o Dockerfile e o Compose dele, o CI com push no Amazon ECR, o CD com health check, a integração `technova-api` → notifications e o E2E. O tempo foi dedicado ao desafio do Moodle (prova prática).
-- **Lição da prática no Moodle que vale para este serviço:** `plan` e `validate` não detectam tudo (o `apply` real encontrou um erro que os dois deixaram passar), então o deploy precisa de health check. **Conceito da aula (não praticado):** publicar a imagem com tag por SHA, para permitir rollback.
-- **Próximo passo:** implementar o serviço e os testes em um repositório de portfólio, configurar os secrets temporários do Lab, publicar no ECR, fazer o deploy e rodar o E2E, guardando as evidências reais. Nada disso é declarado concluído neste relatório.
+- **Custo e limpeza:** ao terminar o health check, rodei `terraform destroy` e apaguei o repositório do ECR. Conferi na AWS: **0 instâncias EC2, 0 repositórios ECR e 0 Security Groups** do projeto.
+- **O que não foi executado de fato:** os workflows de CI e CD **não rodaram no GitHub Actions** (exigem os secrets temporários do Lab no repositório). O push no ECR e o deploy foram feitos à mão, com os mesmos passos que o pipeline automatiza.
+- **Achados ao implementar (diferenças do roteiro):**
+  1. `t2.micro`, tipo do roteiro, **não é elegível ao free tier** nesta conta; usei `t3.micro` (parametrizado em `instance_type`).
+  2. O `userdata.sh` do roteiro instala `awscli` com `yum`, mas a Amazon Linux 2023 já traz a AWS CLI v2; instalei só o Docker.
+  3. O E2E do roteiro usa `/orders` e `orderId` numérico, mas a `technova-api` real usa `/api/orders` com id numérico; o serviço passou a comparar o `orderId` como texto.
+  4. Meu primeiro script de E2E **passou sem rodar o E2E**: o caminho `tests/e2e/` foi lido como padrão a ignorar e só os testes unitários rodaram. Corrigi e conferi que os 3 testes E2E aparecem na saída.
+- **Credenciais:** usadas só em arquivo temporário fora do git e apagadas ao final.
