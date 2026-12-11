@@ -8,9 +8,9 @@
 
 - [x] Microserviço technova-notifications rodando com testes
 - [x] Container buildando e respondendo health check
-- [ ] Pipeline CI publicando no Amazon ECR — **workflow escrito, mas não executado no GitHub Actions**; o push no ECR foi feito manualmente pela AWS CLI (ver Observações)
+- [x] Pipeline CI publicando no Amazon ECR — **executado no GitHub Actions: lint, test e build/push, todos com sucesso** ([run](https://github.com/gabrielreis354/devops_20262/actions/runs/48686497441))
 - [x] Terraform validado (EC2 + SG + LabInstanceProfile) — validado, aplicado e destruído
-- [ ] Pipeline CD + health check — **workflow escrito, não executado**; o health check foi feito manualmente após o `apply`
+- [ ] Pipeline CD + health check — **workflow escrito, mas não executado no Actions**; o deploy e o health check foram feitos manualmente (ver Observações)
 - [x] Integração technova-api → notifications
 - [x] Teste E2E do fluxo completo
 
@@ -26,14 +26,16 @@ Código no fork da disciplina, branch `portfolio/technova` (commit `b07446d`): [
 | E2E | `scripts/run-e2e.sh` sobe os dois containers com Compose e roda o Jest E2E: **3 testes passando** | [run-e2e.sh](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/scripts/run-e2e.sh) · [teste](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/technova-notifications/tests/e2e/order-notification.e2e.test.js) |
 | Terraform | `fmt -check` e `validate` OK; `apply` real: **2 recursos** (EC2 `t3.micro` + Security Group) com `LabInstanceProfile`; depois `destroy` | [terraform/notifications](https://github.com/gabrielreis354/devops_20262/tree/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/terraform/notifications) |
 | ECR + deploy | Imagem publicada no Amazon ECR com as tags `sha-f6e4abd` e `latest`; a EC2 puxou a imagem pelo `LabInstanceProfile`; `GET /health` retornou **HTTP 200** e `POST /notifications/send` retornou **201** | [evidencia-aws.txt](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/terraform/notifications/evidencia-aws.txt) |
-| CI e CD | Workflows de lint → test → build → push no ECR e de deploy com health check | [notifications-ci.yml](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/.github/workflows/notifications-ci.yml) · [notifications-cd.yml](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/.github/workflows/notifications-cd.yml) |
+| CI no Actions | Run **verde** com os 3 jobs (Lint, Test, Build & Push Docker Image no ECR), usando os secrets do Learner Lab e `aws-actions/amazon-ecr-login`; imagem publicada com a tag `sha-541d970`. O repositório ECR foi apagado depois | [run](https://github.com/gabrielreis354/devops_20262/actions/runs/48686497441) · [evidencia-ci-ecr.txt](https://github.com/gabrielreis354/devops_20262/blob/e40d678106bb568cb3b5c9606a97cc9a58b5b947/terraform/notifications/evidencia-ci-ecr.txt) |
+| Workflows | CI (lint → test → build → push no ECR) e CD (deploy com health check) | [notifications-ci.yml](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/.github/workflows/notifications-ci.yml) · [notifications-cd.yml](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/.github/workflows/notifications-cd.yml) |
 
 Não tenho screenshots; a evidência é o código, os resultados dos comandos e o arquivo de evidência da AWS.
 
 ## Observações
 
-- **Custo e limpeza:** ao terminar o health check, rodei `terraform destroy` e apaguei o repositório do ECR. Conferi na AWS: **0 instâncias EC2, 0 repositórios ECR e 0 Security Groups** do projeto.
-- **O que não foi executado de fato:** os workflows de CI e CD **não rodaram no GitHub Actions** (exigem os secrets temporários do Lab no repositório). O push no ECR e o deploy foram feitos à mão, com os mesmos passos que o pipeline automatiza.
+- **Custo e limpeza:** ao terminar cada teste, rodei `terraform destroy` e apaguei o repositório do ECR. Conferi na AWS: **0 instâncias EC2, 0 repositórios ECR e 0 Security Groups** do projeto.
+- **O que não foi executado de fato:** o **CD não rodou no GitHub Actions**. Ele é disparado por `workflow_run`, que só usa o workflow da branch padrão (`main`) do fork, e eu não alterei a `main`. O deploy (`terraform apply`, health check 200 e `destroy`) foi feito à mão, com os mesmos passos que o CD automatiza. Além disso, o `terraform` do CD guarda o state no runner, que é descartado: esse é um limite do roteiro, e em produção exigiria backend remoto.
+- **CI:** o primeiro push para `develop` **não disparou** o workflow (o commit já existia em outra branch e o filtro de caminhos o ignorou); um commit novo dentro de `technova-notifications/` disparou o run verde.
 - **Achados ao implementar (diferenças do roteiro):**
   1. `t2.micro`, tipo do roteiro, **não é elegível ao free tier** nesta conta; usei `t3.micro` (parametrizado em `instance_type`).
   2. O `userdata.sh` do roteiro instala `awscli` com `yum`, mas a Amazon Linux 2023 já traz a AWS CLI v2; instalei só o Docker.
