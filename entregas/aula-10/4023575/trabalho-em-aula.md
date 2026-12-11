@@ -1,8 +1,8 @@
-# Trabalho em Aula — Aula 10: GitOps e Estratégias de Deploy
+# Entrega — Aula 10 (TF)
 
 **Aluno:** Emilly Santos de Oliveira
 **RA:** 4023575
-**Data:** 25/10/2026
+**Data:** 11/12/2026
 
 ## Parte 1 — Proteções GitOps
 

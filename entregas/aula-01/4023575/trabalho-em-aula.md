@@ -1,6 +1,8 @@
-# Trabalho em Aula — Aula 01: Discussão Guiada
-**Aluno:** Emilly Santos 
-**Data:** 12/09/2026  
+# Entrega — Aula 01 (TF)
+
+**Aluno:** Emilly Santos de Oliveira
+**RA:** 4023575
+**Data:** 11/12/2026
 
 ## Parte 1 — O Caos do Código
 

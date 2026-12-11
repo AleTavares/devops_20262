@@ -1,8 +1,8 @@
-# Trabalho em Aula — Aula 08: GitHub Actions e CI Pipelines
+# Entrega — Aula 08 (TF)
 
 **Aluno:** Emilly Santos de Oliveira
 **RA:** 4023575
-**Data:** 12/10/2026
+**Data:** 11/12/2026
 
 Parte 1 — Design de Pipeline CI
 

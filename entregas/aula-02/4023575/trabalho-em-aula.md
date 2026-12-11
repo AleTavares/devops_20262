@@ -1,8 +1,8 @@
-# Trabalho em Aula — Aula 02: Docker Compose e IA como Copiloto
+# Entrega — Aula 02 (TF)
 
 **Aluno:** Emilly Santos de Oliveira
 **RA:** 4023575
-**Data:** 26/09/2026
+**Data:** 11/12/2026
 
 ## Parte 1 — Análise do Problema Multi-Container
 

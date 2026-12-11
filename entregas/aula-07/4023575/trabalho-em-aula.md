@@ -1,8 +1,8 @@
-# Trabalho em Aula — Aula 07: Decomposição de Problemas (IA para IaC)
+# Entrega — Aula 07 (TF)
 
 **Aluno:** Emilly Santos de Oliveira
 **RA:** 4023575
-**Data:** 10/10/2026
+**Data:** 11/12/2026
 
 ## Parte 1 — Sentindo o problema grande
 
