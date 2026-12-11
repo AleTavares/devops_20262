@@ -16,7 +16,7 @@ Executei os 3 experimentos no ambiente local (Docker Compose com `technova-api` 
 
 **Interpretação:** nesta versão do Docker, `docker kill` conta como parada manual e a restart policy não age; ela só cobre *crash* do processo. Logo, o RTO *meta* (30 s e 60 s) **não** foi atingido sem alguém agir, e o RTO *medido* (0,6 s e 4,1 s) só vale com intervenção. A melhoria é um orquestrador (ECS/Kubernetes) que recrie o container quando o healthcheck falha.
 
-**Governance** (arquivos em [governance/](https://github.com/gabrielreis354/devops_20262/tree/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/governance)): [CODEOWNERS](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/governance/CODEOWNERS), [PULL_REQUEST_TEMPLATE.md](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/governance/PULL_REQUEST_TEMPLATE.md), [CONTRIBUTING.md](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/governance/CONTRIBUTING.md) e o workflow [conventional-commits.yml](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/.github/workflows/conventional-commits.yml). **Branch protection não foi configurada** no GitHub (não tenho screenshot); as regras a configurar estão descritas no CONTRIBUTING.
+**Governance** (arquivos em [governance/](https://github.com/gabrielreis354/devops_20262/tree/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/governance)): [CODEOWNERS](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/governance/CODEOWNERS), [PULL_REQUEST_TEMPLATE.md](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/governance/PULL_REQUEST_TEMPLATE.md), [CONTRIBUTING.md](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/governance/CONTRIBUTING.md) e o workflow [conventional-commits.yml](https://github.com/gabrielreis354/devops_20262/blob/b07446dd9aaf07a20c53eb00b9b57b4f607676d5/.github/workflows/conventional-commits.yml). **Branch protection configurada** na `main` do fork `gabrielreis354/devops_20262` pela API do GitHub: Pull Request obrigatório com **1 aprovação**, aprovações antigas descartadas a cada novo commit, **conversas resolvidas** antes do merge, **force push e exclusão bloqueados**. Evidência (resposta da API, em JSON): [branch-protection.json](https://github.com/gabrielreis354/devops_20262/blob/e40d678106bb568cb3b5c9606a97cc9a58b5b947/governance/branch-protection.json). Não tenho screenshot da tela de configuração.
 
 ## Parte 2 — Agente Bedrock (código local)
 
@@ -28,7 +28,7 @@ Em [bedrock-agent/](https://github.com/gabrielreis354/devops_20262/tree/b07446dd
 
 - [x] 3 experimentos de chaos executados, com RTO medido
 - [x] Game Day report completo
-- [ ] Branch protection configurada (screenshot) — **não feito**
+- [x] Branch protection configurada (evidência em JSON da API do GitHub; sem screenshot)
 - [x] CODEOWNERS, PR template, CONTRIBUTING.md criados
 - [x] Conventional commits workflow (escrito; não executado no Actions)
 - [x] Agent instruction prompt, design document e schema OpenAPI
