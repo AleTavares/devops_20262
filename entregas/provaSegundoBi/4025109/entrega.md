@@ -8,9 +8,9 @@
 
 ## Fork do Desafio
 
-- URL do fork: https://github.com/fehhnovais/implement_Moodle
+- URL do fork: https://github.com/fehhnovais/implement_Moodle/tree/main
 - Branch principal com a solução: `main`
-- Commit final: https://github.com/fehhnovais/implement_Moodle/commit/HASH
+- Commit final: https://github.com/fehhnovais/implement_Moodle/commit/e972c5a14622226892adffcd2d556d43b7737860
 
 ## Evidências
 
