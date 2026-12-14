@@ -1,8 +1,8 @@
-# Trabalho em Aula — Aula 12: Rollback Strategies e AIOps
+# Entrega — Aula 12 (TF)
 
 **Aluno:** Emilly Santos de Oliveira
 **RA:** 4023575
-**Data:** 24/11/2026
+**Data:** 11/12/2026
 
 ## Parte 1 — Análise de Cenário de Incidente
 

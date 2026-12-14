@@ -1,8 +1,8 @@
-# Trabalho em Aula — Aula 09: Tagging e AI Review
+# Entrega — Aula 09 (TF)
 
 **Aluno:** Emilly Santos de Oliveira
 **RA:** 4023575
-**Data:** 25/10/2026
+**Data:** 11/12/2026
 
 ## Parte 1 — Estratégia de Tagging
 

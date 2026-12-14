@@ -1,8 +1,8 @@
-# Trabalho em Aula — Aula 11: Blue/Green e Canary
+# Entrega — Aula 11 (TF)
 
 **Aluno:** Emilly Santos de Oliveira
 **RA:** 4023575
-**Data:** 19/11/2026
+**Data:** 11/12/2026
 
 ---
 

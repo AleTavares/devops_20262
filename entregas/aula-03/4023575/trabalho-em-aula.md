@@ -1,6 +1,8 @@
-# Trabalho em Aula — Aula 03: Terraform e Segurança AWS
-**Aluno:** Emilly Santos 
-**Data:** 12/09/2026
+# Entrega — Aula 03 (TF)
+
+**Aluno:** Emilly Santos de Oliveira
+**RA:** 4023575
+**Data:** 11/12/2026
 
 ## Parte 1 — Análise de Riscos: Infraestrutura Manual
 
