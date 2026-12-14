@@ -1,0 +1,63 @@
+# technova-api: npm run lint
+
+> technova-api@1.0.0 lint
+> eslint .
+
+exit=0
+
+# technova-api: npm test
+
+> technova-api@1.0.0 test
+> jest --coverage --forceExit
+
+PASS __tests__/notification.test.js
+  ● Console
+
+    console.log
+      [ORDER] Notificação enviada para pedido 4
+
+      at log (server.js:63:13)
+
+    console.error
+      [ORDER] Falha ao enviar notificação: connect ECONNREFUSED
+
+      64 |   } catch (error) {
+      65 |     newOrder.notificationSent = false;
+    > 66 |     console.error(`[ORDER] Falha ao enviar notificação: ${error.message}`);
+         |             ^
+      67 |   }
+      68 |
+      69 |   res.status(201).json(newOrder);
+
+      at error (server.js:66:13)
+
+PASS __tests__/server.test.js
+  ● Console
+
+    console.error
+      [ORDER] Falha ao enviar notificação: connect ECONNREFUSED 127.0.0.1:3001
+
+      64 |   } catch (error) {
+      65 |     newOrder.notificationSent = false;
+    > 66 |     console.error(`[ORDER] Falha ao enviar notificação: ${error.message}`);
+         |             ^
+      67 |   }
+      68 |
+      69 |   res.status(201).json(newOrder);
+
+      at error (server.js:66:13)
+
+-----------|---------|----------|---------|---------|-------------------
+File       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-----------|---------|----------|---------|---------|-------------------
+All files  |    92.1 |       75 |   83.33 |   91.89 |                   
+ server.js |    92.1 |       75 |   83.33 |   91.89 | 78-80             
+-----------|---------|----------|---------|---------|-------------------
+
+Test Suites: 2 passed, 2 total
+Tests:       12 passed, 12 total
+Snapshots:   0 total
+Time:        1.19 s
+Ran all test suites.
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+exit=0

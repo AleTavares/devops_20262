@@ -1,0 +1,9 @@
+# npm start + curl
+[technova-notifications] Rodando na porta 3001
+$ curl http://localhost:3001/health
+{"status":"healthy","service":"technova-notifications","timestamp":"2026-12-03T23:15:09.385Z","uptime":2.098756967}
+$ curl -X POST http://localhost:3001/notifications/send
+[NOTIFICATION] Enviada: order_created para teste@email.com (pedido: order-001)
+{"success":true,"notification":{"id":"notif-1796339709404-nz9gpced6","orderId":"order-001","customerEmail":"teste@email.com","type":"order_created","message":"Pedido criado","status":"sent","createdAt":"2026-12-03T23:15:09.404Z"}}
+$ curl http://localhost:3001/notifications
+{"total":1,"notifications":[{"id":"notif-1796339709404-nz9gpced6","orderId":"order-001","customerEmail":"teste@email.com","type":"order_created","message":"Pedido criado","status":"sent","createdAt":"2026-12-03T23:15:09.404Z"}]}

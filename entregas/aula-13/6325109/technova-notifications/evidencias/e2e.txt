@@ -1,0 +1,38 @@
+=== Iniciando serviços ===
+TechNova API rodando na porta 3000
+[technova-notifications] Rodando na porta 3001
+=== Verificando health checks ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    72  100    72    0     0   5978      0 --:--:-- --:--:-- --:--:--  6545
+{"status":"ok","timestamp":"2026-12-03T23:16:38.948Z","version":"1.0.0"}
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   116  100   116    0     0  11856      0 --:--:-- --:--:-- --:--:-- 12888
+{"status":"healthy","service":"technova-notifications","timestamp":"2026-12-03T23:16:38.973Z","uptime":10.254865627}
+=== Rodando testes E2E ===
+
+> technova-notifications@1.0.0 test:e2e
+> jest tests/e2e --runInBand --testPathIgnorePatterns=/node_modules/ --coverage=false
+
+[NOTIFICATION] Enviada: order_created para e2e-test@technova.com (pedido: 4)
+[ORDER] Notificação enviada para pedido 4
+[NOTIFICATION] Enviada: order_created para e2e-0@technova.com (pedido: 5)
+[ORDER] Notificação enviada para pedido 5
+[NOTIFICATION] Enviada: order_created para e2e-1@technova.com (pedido: 6)
+[ORDER] Notificação enviada para pedido 6
+[NOTIFICATION] Enviada: order_created para e2e-2@technova.com (pedido: 7)
+[ORDER] Notificação enviada para pedido 7
+PASS tests/e2e/order-notification.e2e.test.js
+  E2E: Fluxo Pedido → Notificação
+    ✓ deve disparar notificação ao criar pedido (91 ms)
+    ✓ deve registrar múltiplas notificações para pedidos diferentes (33 ms)
+    ✓ health checks de ambos os serviços devem responder (7 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        0.797 s
+Ran all test suites matching /tests\/e2e/i.
+=== Parando serviços ===
+e2e_exit=0

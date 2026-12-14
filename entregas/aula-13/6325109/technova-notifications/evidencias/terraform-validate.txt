@@ -1,0 +1,24 @@
+# terraform version
+Terraform v1.16.1
+
+# terraform fmt -check
+exit=0
+
+# terraform init -backend=false
+[0m[32m
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.[0m
+
+# terraform validate
+[32m[1mSuccess![0m The configuration is valid.
+[0m
+exit=0
+
+# YAML dos workflows
+OK notifications-cd.yml
+OK notifications-ci.yml

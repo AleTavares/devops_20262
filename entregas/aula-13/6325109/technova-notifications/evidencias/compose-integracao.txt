@@ -1,0 +1,23 @@
+﻿$ docker compose -f docker-compose.integracao.yml up -d --build
+ Container compose-int-technova-notifications-1 
+Starting 
+ Container compose-int-technova-notifications-1 
+Started 
+ Container compose-int-technova-notifications-1 
+Waiting 
+ Container compose-int-technova-notifications-1 
+Healthy 
+ Container compose-int-technova-api-1 Starting 
+ Container compose-int-technova-api-1 Started 
+
+$ docker compose ps
+NAME                                   IMAGE                                COMMAND                  SERVICE                  CREATED          STATUS                   PORTS
+compose-int-technova-api-1             compose-int-technova-api             "docker-entrypoint.sÔÇª"   technova-api             9 seconds ago    Up 2 seconds             0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+compose-int-technova-notifications-1   compose-int-technova-notifications   "docker-entrypoint.sÔÇª"   technova-notifications   10 seconds ago   Up 8 seconds (healthy)   0.0.0.0:3001->3001/tcp, [::]:3001->3001/tcp
+
+$ curl -X POST http://localhost:3000/orders ...
+{"id":4,"product":"Notebook","quantity":1,"status":"pending","notificationSent":true}
+
+$ curl http://localhost:3001/notifications
+{"total":1,"notifications":[{"id":"notif-1796340555424-obpu9euee","orderId":"4","customerEmail":"teste@email.com","type":"order_created","message":"Pedido 4 criado: 1x Notebook","status":"sent","createdAt":"2026-12-03T23:29:15.424Z"}]}
+
