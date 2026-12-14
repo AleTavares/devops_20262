@@ -1,0 +1,36 @@
+=== Teste: Analyze PR (diff com problemas) ===
+  Findings: 4
+  Risco: high
+  Recomendação: request_changes
+    [error] Possível senha hardcoded
+    [warning] Dockerfile sem USER — rodará como root
+    [warning] Dockerfile sem HEALTHCHECK
+    [info] Título não segue conventional commits: "update stuff"
+  OK  risco alto por senha hardcoded
+  OK  recomenda request_changes
+  OK  detecta senha hardcoded
+  OK  detecta Dockerfile sem USER
+  OK  detecta título fora do padrão
+
+=== Teste: Analyze PR (diff limpo) ===
+  Findings: 0 | Risco: low | approve
+  OK  sem findings
+  OK  recomenda approve
+
+=== Teste: Detect Drift ===
+  hasDrift: True
+    aws_security_group.technova-notifications-sg ingress.cidr_blocks: esperado ["10.0.0.0/16"] / atual ["0.0.0.0/0"]
+  OK  retorna drift simulado
+  OK  retorna passos de remediação
+
+=== Teste: Generate Runbook ===
+  Título: Runbook: OOM Kill no technova-notifications
+  Passos: 4
+    1. Verificar status do serviço -> docker ps -a --filter name=technova-notifications
+    2. Verificar logs recentes -> docker logs --tail 50 technova-notifications
+    3. Reiniciar serviço -> docker restart technova-notifications
+    4. Validar health check -> curl -f http://localhost:3001/health
+  OK  runbook com 4 passos
+  OK  usa o primeiro serviço afetado
+
+✅ Testes locais OK!
